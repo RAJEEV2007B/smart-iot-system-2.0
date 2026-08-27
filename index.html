@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart IoT System</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #f2f2f2;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            margin: 50px auto;
+            width: 400px;
+            border-radius: 10px;
+        }
+
+        button {
+            padding: 12px 20px;
+            margin: 10px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        #status {
+            font-size: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Smart IoT System</h1>
+
+    <h3>Device Control Panel</h3>
+
+    <button onclick="turnOn()">Turn ON</button>
+    <button onclick="turnOff()">Turn OFF</button>
+
+    <p id="status">Device Status: OFF</p>
+
+    <h3>Sensor Monitoring</h3>
+    <p>Temperature: <span id="temperature">25</span> °C</p>
+</div>
+
+<script>
+function turnOn() {
+    document.getElementById("status").innerHTML =
+        "Device Status: ON";
+}
+
+function turnOff() {
+    document.getElementById("status").innerHTML =
+        "Device Status: OFF";
+}
+
+setInterval(function() {
+    let temp = Math.floor(Math.random() * 10) + 20;
+    document.getElementById("temperature").innerHTML = temp;
+}, 3000);
+</script>
+
+</body>
+</html>
